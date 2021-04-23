@@ -1,7 +1,7 @@
 # Stack
 ## Interface de Usuário
 O projeto é feito em JavaScript usando o framework React. Foram construidos Componentes genéricos para visualização de dados 
-e Paginas em layout de duas colunas mantendo um padrão visual de duas colunas com a visualização e opções de seleção. Framework Bootstrap é utilizado para estilização. 
+e Paginas em layout de duas colunas mantendo um padrão visual de uma com a visualização e outra com opções de seleção. Framework Bootstrap é utilizado para estilização. 
 
 Para gerenciar a renderização em função de eventos escolhi a biblioteca `redux` para eventos, em conjunto com a extensão `redux-thunk` para disparar eventos assíncronos como as buscas ao banco de dados. 
 
