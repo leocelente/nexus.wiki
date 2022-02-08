@@ -1,48 +1,70 @@
 # Projeto PLACOPAS
-## Objetivo
-A ideia do projeto é ter uma plataforma online que permita proprietários de sítios na região da bacia <> em Rio Claro -RJ consigam comparar métricas (chamadas de **indicadores**) e técnicas (chamadas de **praticas**) com outros proprietários. O sistema seria operado por um técnico que preencheria, a cada ano, dados da produção, consumo e etc.
+## Resumo
+Uma plataforma para o acompanhamento e benchmark de práticas e circunstâncias
+agrícolas. Através da plataforma um técnico consegue acompanhar o estado 
+ou performance de propriedades e medir o impacto de práticas agrícolas da 
+região.
 
-## Estrutura
-A plataforma está atualmente dividida em 3 telas principais e 2 secundárias.
- - Indicadores
- - Praticas
- - Benchmark
+## Manual
+Em conjunto com a plataforma foi desenvolvido um manual de operação para uso 
+de técnicos ou proprietários. `<não disponível ao público>`.
 
-Secundarias:
- - Pagina Inicial 
- - Casos de Estudo
+## Sobre a Plataforma e Requisitos
 
-Ainda não iniciado o desenvolvimento de duas páginas de operação:
- - Login
- - Preenchimento de Dados
+### Nomenclatura
 
-### Caso de Uso
-O fluxo de operação do visitante é resumidamente o seguinte:
- - [Indicadores] Comparar os **indicadores** entre as **propriedades**
- - [Praticas] Avaliar as praticas que impactam esses **indicadores**
- - [Praticas] Ver quais **propriedades** aplicam quais **praticas**
- - [Benchmark] Visualizar o impacto das praticas em indicadores
+Os componentes principais da plataforma, são:
+ - **Propriedades**: São os locais onde são aplicadas práticas, associados a um proprietário. O técnico é capaz de extrair a informação de indicadores de cada propriedade.
+ - **Indicadores**: São medidas de caracteristicas e performance de uma propriedade, variando desde receita bruta até acessibilidade à iniciativas públicas. Indicadores são agrupados em _atributos_ que então são agrupados em _grupos_.
+ - **Práticas**: São técnicas e tecnologias aplicadas em propriedades que possivelmente
+ impactam os indicadores. Cada propriedade pode aplicar multiplas práticas ano a ano;
+ - **Benchmark**: É um método de correlacionar a aplicação de um grupo de práticas,
+ chamado cenário, com alterações nos indicadores das propriedades que as aplicam.
 
-OBS: A classe de usuário visitante, pode ter de ser removida devido a questões de privacidade dos dados das propriedades
+### Casos de Uso
+O principal caso de uso é onde o **técnico** ou **proprietário**:
+  1. Loga na plataforma
+  2. Examina gráficos dos indicadores procurando por propriedades com resultados de interesse.  
+  3. Toma nota das praticas aplicadas pelas propriedades de interesse
+  4. Analisa o impacto esperado pelas praticas aplicadas através do benchmark.
 
-No caso do usuário ser o proprietário de uma das propriedades, o fluxo seria idêntico, adicionando-se apenas um destaque a sua propriedade 
+O segundo caso de uso é onde o **técnico**:
+  1. Loga na plataforma
+  2. Entra na àrea de administração
+  3. Seleciona uma propriedade
+  4. Adiciona dados relacionados aos indicadores medidos em um ano.
 
-O caso do técnico permitiria a entrada de dados através de uma tela de Administração, onde seria possível:
- - Adicionar/Editar/Deletar Dados de indicadores
- - Adicionar/Editar/Deletar Indicadores
- - Adicionar/Editar/Deletar Propriedades
- - Adicionar/Editar/Deletar Praticas
- - Adicionar/Editar/Deletar Relações entre Praticas e Indicadores
+### Páginas
 
-## Mais detalhes
-Indicadores são organizados na seguinte hierarquia: 
- - Grupos: Água, Alimento, Energia -> Contem:
-   - Atributos -> Contem:
-     - Indicadores : Um **ou mais** números, relacionados a uma propriedade, medidos a cada ano
+Seguindo o principal caso de uso, foram desenvolvidas as páginas:
+  - **Página Inicial**: Introduz os usuários e visitantes a plataforma e seus criadores. Requisita que visitantes façam login antes de ter acesso aos dados da plataforma.
+  - **Indicadores**: Permite o usuário logado visualizar a evolução de um indicador
+  nas propriedades na forma de gráficos. 
+  - **Práticas**: Permite o usuário selecionar uma propriedade e visualizar as práticas aplicadas. Da lista de praticas aplicadas é possivel visualizar um resumo sobre a prática.
+  - **Benchmark**: Permite o usuário selecinar um grupo de práticas como um cénario. Desse cenário é calculado o benchmark e o resultado pode ser visualizado como um gráfico radar, indicando o efeito calculado pelo conjunto de práticas.
+  - **Admin**: Permite o técnico modificar o conteúdo do banco de dados da plataforma. Adicionando novas medições e novas propriedades. 
 
-Praticas tem uma hierarquia mais simples:
- - Tema -> Contem:
-   - Pratica: Possui uma tabela de informações sobre a aplicação e está relacionada com um ou mais Indicadores
+A idéia é que o usuário siga pelas páginas acumulando informação de interesse.
 
-Propriedades é bem direto:
- - Propriedade: Possui informações gerais e está relacionada (propriedade usa pratica) com uma ou mais praticas
+
+## Implementação
+### Arquitetura
+
+A construção é comum de aplicativos web. Temos o _front-end_ com a interface para o 
+usuário. Construido com o _framework_ ReactJS do Facebook. O front-end se comunica
+diretamente com o banco de dados que reside na plataforma Firebase do Google. Não
+foi considerada a implementação de um _back-end_, por motivos de agilidade de desenvolvimento. A implicação é que todo processamento ocorre no próprio _front-end_, 
+o que causa certos problemas de performance.
+
+### Dependencias Externas
+Como agilidade de desenvolvimento foi uma das principais preocupações foram utilizadas
+diversas bibliotecas externas que encapsulam certas funcionalidades.
+ - Plotting: `chart.js`
+ - Maps: `google-maps-react`
+ - Styling: `bootstrap-react`
+ - Database: `firebase`
+ - State: `redux` and `redux-thunk`
+
+### Hosting
+Devido ao histórico do projeto há uma versão utilizando a Firebase Hosting,
+mas a versão mais recente está na plataforma Netlify.  
