@@ -66,5 +66,8 @@ diversas bibliotecas externas que encapsulam certas funcionalidades.
  - State: `redux` and `redux-thunk`
 
 ### Hosting
-Devido ao histórico do projeto há uma versão utilizando a Firebase Hosting,
-mas a versão mais recente está na plataforma Netlify.  
+Devido o histórico do projeto a plataforma está hosteada em multiplos serviços. A versão mais atual está na url: [https://nexus-4dcc0.web.app/](https://nexus-4dcc0.web.app)
+Mas existem versões desatualizadas em `https://placopas.web.app/` e `https://placopas.netlify.app`
+
+### Problema do Netlify
+A plataforma Netlify foi utilizada na transição para aplicação web numa conta pessoal. Infelizmente não houve uma pesquisa sobre a qualidade da Netlify para a organização do projeto. O fato é que a Netlify não permite a transferência de sites sem um plano pago. Então a solução encontrada foi criar um novo deploy (https://nexus-4dcc0.web.app) para versão mais recente na plataforma Firebase que já estava hosteando a versão antiga.
